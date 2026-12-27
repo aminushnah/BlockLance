@@ -1,0 +1,9 @@
+**/node_modules
+**/dist
+**/.env
+.env.production
+.git
+backups
+contracts/artifacts
+contracts/cache
+contracts/typechain-types

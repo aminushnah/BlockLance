@@ -1,0 +1,23 @@
+{
+  "name": "blocklance",
+  "private": true,
+  "workspaces": [
+    "contracts",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "compile": "npm run compile -w contracts",
+    "test": "npm test -w contracts",
+    "node": "npm run node -w contracts",
+    "deploy:local": "npm run deploy:local -w contracts",
+    "deploy:sepolia": "npm run deploy:sepolia -w contracts",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w server && npm run build -w client",
+    "test:e2e": "npm run compile && npm run test:e2e -w server"
+  },
+  "overrides": {
+    "lodash": "^4.18.1"
+  }
+}

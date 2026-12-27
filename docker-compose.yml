@@ -1,0 +1,18 @@
+services:
+  mongo:
+    image: mongo:7
+    ports: ["127.0.0.1:27018:27017"]
+    volumes: [mongo:/data/db]
+  minio:
+    # Docker Hub no longer serves minio/minio; this is a maintained build of the same server.
+    image: cgr.dev/chainguard/minio:latest
+    user: "0:0" # the image defaults to non-root, which cannot write to the /data volume
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: blocklance
+      MINIO_ROOT_PASSWORD: blocklance-local-secret
+    ports: ["127.0.0.1:9000:9000", "127.0.0.1:9001:9001"]
+    volumes: [minio:/data]
+volumes:
+  mongo:
+  minio:

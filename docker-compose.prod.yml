@@ -1,0 +1,44 @@
+# Production: docker compose -f docker-compose.prod.yml --env-file .env.production up -d --build
+name: blocklance-prod
+services:
+  web:
+    build: { context: ., target: web }
+    restart: unless-stopped
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env.production}
+    ports: ["80:80", "443:443"]
+    volumes: [caddy:/data]
+    depends_on:
+      api: { condition: service_healthy }
+  api:
+    build: { context: ., target: api }
+    restart: unless-stopped
+    env_file: .env.production
+    environment:
+      PORT: 4000
+      TRUST_PROXY: 1
+      CLIENT_ORIGIN: https://${DOMAIN}
+      PUBLIC_API_URL: https://${DOMAIN}
+      MONGO_URI: mongodb://blocklance:${MONGO_PASSWORD:?set MONGO_PASSWORD in .env.production}@mongo:27017/blocklance?authSource=admin
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      mongo: { condition: service_healthy }
+  mongo: # not published: only the api container can reach it
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: blocklance
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    volumes: [mongo:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+volumes:
+  mongo:
+  caddy:

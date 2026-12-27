@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+contracts/artifacts/
+contracts/cache/
+contracts/deployments/localhost.json
+.env.production
+backups/

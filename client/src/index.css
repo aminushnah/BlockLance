@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand palette */
+@theme {
+  --color-abyss: #0b1d3a;
+  --color-cobalt: #1e3a8a;
+  --color-cerulean: #3b82b8;
+  --color-sky-horizon: #93c5fd;
+  --color-ice: #dbeafe;
+  --color-frost: #f8fafc;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Semantic tokens. Cerulean and Sky fail 4.5:1 as text on light surfaces, so light mode uses darker shades for text. */
+:root {
+  --canvas: #f8fafc;
+  --card: #ffffff;
+  --line: #dbeafe;
+  --ink: #0b1d3a;
+  --muted: #45597a;
+  --link: #2b6a99;
+  --tint: #dbeafe;
+  --chart-1: #3b82b8;
+  --chart-2: #93c5fd;
+  --chart-edge: #1e3a8a;
+  color-scheme: light;
+}
+.dark {
+  --canvas: #0b1d3a;
+  --card: #10254a;
+  --line: #24427a;
+  --ink: #f8fafc;
+  --muted: #93c5fd;
+  --link: #93c5fd;
+  --tint: #173163;
+  --chart-edge: #dbeafe;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-tint: var(--tint);
+}
+
+body { @apply bg-canvas font-sans text-ink antialiased; }
+:focus-visible { outline: 2px solid var(--color-cerulean); outline-offset: 2px; }
+.num { @apply font-mono tabular-nums; }
+.input { @apply w-full rounded-lg border border-line bg-card px-3 py-2 text-sm text-ink placeholder:text-muted; }
+.link { @apply font-semibold text-link underline-offset-2 hover:underline; }
+.th { @apply px-3 py-2 text-left text-xs font-semibold text-muted whitespace-nowrap; }
+.td { @apply border-t border-line px-3 py-3 text-sm whitespace-nowrap; }
+.recharts-cartesian-axis-tick-value { fill: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+.recharts-legend-item-text { color: var(--ink) !important; }
